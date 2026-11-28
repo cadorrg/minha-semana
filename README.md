@@ -27,3 +27,13 @@ Revise e mescle o pull request para a branch main. O GitHub Pages usará os arqu
 **Importante:** repetição não significa agendamento confirmado: crie recorrências apenas para datas conhecidas, especialmente consultas. Os prazos na tela Hoje são lembretes dentro do aplicativo; não são notificações automáticas no celular.
 
 **Compatibilidade:** dados antigos não são alterados. A chave de armazenamento continua `minha-semana-v1`, e os registros de ocorrências recorrentes ficam no campo `taskOccurrences`, exportado junto com o backup.
+
+## Versão 1.7 — gamificação leve e segurança
+
+- A aba Hoje mostra **Missão principal de hoje** (prioridade existente), **XP e nível**; a aba Evolução exibe a mesma progressão.
+- Concluir tarefa dá 10 XP; prioridade concluída dá 30 XP; sessão de foco de pelo menos 5 minutos dá 15 XP, limitadas a 3 sessões por data.
+- A pontuação é recalculada a partir de tarefas e sessões registradas, sem recompensar o tempo de tela ou adicionar obrigações; desmarcar conclusão reverte os pontos. Cada 150 XP corresponde a um nível.
+- Celebrações discretas ao concluir uma tarefa ou sessão de foco válida.
+- **Sem autenticação biométrica nesta versão.** O app é hospedado como site estático no GitHub Pages e armazena dados pessoais **em texto legível no localStorage do navegador**. Uma tela que exige digital mas mantém os dados legíveis nesse local não constitui proteção de verdade. Não tratar esse armazenamento como seguro para informações altamente sensíveis.
+- Para proteção real no futuro, estudar autenticação por **WebAuthn/passkeys** validada no servidor, armazenamento autenticado e criptografia dos dados em repouso, gerenciamento de sessões e fluxo seguro de recuperação. O desbloqueio depende do autenticador do dispositivo e pode usar digital, reconhecimento facial ou PIN conforme o sistema.
+- Antes de compartilhar o computador/celular, lembre que qualquer pessoa com acesso ao mesmo perfil de navegador pode potencialmente acessar os dados locais. Exportações JSON também são legíveis: guardar backups em local protegido.
