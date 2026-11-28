@@ -37,3 +37,13 @@ Revise e mescle o pull request para a branch main. O GitHub Pages usará os arqu
 - **Sem autenticação biométrica nesta versão.** O app é hospedado como site estático no GitHub Pages e armazena dados pessoais **em texto legível no localStorage do navegador**. Uma tela que exige digital mas mantém os dados legíveis nesse local não constitui proteção de verdade. Não tratar esse armazenamento como seguro para informações altamente sensíveis.
 - Para proteção real no futuro, estudar autenticação por **WebAuthn/passkeys** validada no servidor, armazenamento autenticado e criptografia dos dados em repouso, gerenciamento de sessões e fluxo seguro de recuperação. O desbloqueio depende do autenticador do dispositivo e pode usar digital, reconhecimento facial ou PIN conforme o sistema.
 - Antes de compartilhar o computador/celular, lembre que qualquer pessoa com acesso ao mesmo perfil de navegador pode potencialmente acessar os dados locais. Exportações JSON também são legíveis: guardar backups em local protegido.
+
+## Bloqueio local opcional com verificação do aparelho (v1.8)
+
+Em **Configurações → Ativar verificação do aparelho**, o Minha Semana pode registrar uma credencial local via WebAuthn no dispositivo, exigindo verificação do usuário. Ao reabrir o app, a interface permanece bloqueada até que a verificação seja feita. Também há opção **Bloquear agora** e **Desativar bloqueio**.
+
+**Limitações fundamentais:** esta é uma proteção de conveniência na interface, e **não é um login seguro**, pois não existe servidor conferindo a assinatura WebAuthn nem criptografia dos dados em `localStorage`. Um usuário com acesso às ferramentas do navegador ou ao armazenamento do site pode contornar a tela e ler os dados. Não use como proteção de informações sensíveis.
+
+O método disponível é determinado pelo aparelho: **digital, reconhecimento facial ou PIN**, dependendo do sistema e navegador. Precisa de contexto seguro HTTPS e suporte a WebAuthn. A credencial está vinculada à origem onde foi registrada; acessar por outro domínio/navegador pode exigir nova configuração. Se perder a credencial, talvez seja necessário limpar o registro de bloqueio via ferramentas do navegador — **não limpe todos os dados do site**, pois isso também apagará as tarefas. Faça backup antes de ativar.
+
+A credencial de bloqueio fica em uma chave **separada do backup JSON dos dados**. O bloqueio não é transferido junto com as tarefas.
